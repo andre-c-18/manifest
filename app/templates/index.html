@@ -61,7 +61,7 @@
             background-color: #f8fafc !important;
             border-left: 4px solid #64748b;
             color: #64748b;
-            opacity: 0.8;
+            opacity: 0.85;
             transition: all 0.2s ease;
         }
         
@@ -328,56 +328,43 @@
                         </div>
                     </div>
   
-                    <!-- TAB 3: CEKLIST & SUMMARY EVAKUASI (MASS CHECKBOX & INSTANT SEARCH) -->
+                    <!-- TAB 3: CEKLIST & SUMMARY EVAKUASI (TANPA TIMER & TANPA RIWAYAT) -->
                     <div class="tab-pane fade" id="evacuation-view" role="tabpanel">
                         
-                        <!-- BARIS 1: PANEL STOPWATCH & LIVE SUMMARY COUNTERS -->
+                        <!-- BARIS 1: PANEL LIVE SUMMARY COUNTERS -->
                         <div class="row g-3 mb-4">
-                            <!-- PANEL LIVE SUMMARY COUNTERS -->
-                            <div class="col-md-6 col-lg-8">
-                                <div class="card border-0 bg-light shadow-sm h-100 rounded-3">
+                            <div class="col-12">
+                                <div class="card border-0 bg-light shadow-sm rounded-3">
                                     <div class="card-body p-3">
-                                        <span class="small text-uppercase text-muted fw-bold d-block mb-3">📊 Live Summary Sesi Ini</span>
+                                        <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+                                            <span class="small text-uppercase text-muted fw-bold">Live Summary Evakuasi</span>
+                                            <div class="d-flex gap-2">
+                                                <button class="btn btn-outline-secondary btn-sm px-3" id="btnResetEvacuation">
+                                                    <i class="bi bi-arrow-counterclockwise me-1"></i> Reset Ceklist
+                                                </button>
+                                                <button class="btn btn-success btn-sm px-3" id="btnSaveEvacuation">
+                                                    <i class="bi bi-check-circle-fill me-1"></i> Simpan Rekap
+                                                </button>
+                                            </div>
+                                        </div>
                                         <div class="row g-2 text-center">
                                             <div class="col-4">
-                                                <div class="p-2 bg-white rounded shadow-xs">
+                                                <div class="p-2 bg-white rounded shadow-xs border border-success-subtle">
                                                     <h4 class="mb-0 fw-bold text-success" id="liveCountSafe">0</h4>
-                                                    <span class="text-muted" style="font-size: 0.75rem;">✅ DIEVAKUASI</span>
+                                                    <span class="text-muted" style="font-size: 0.75rem;">DIEVAKUASI</span>
                                                 </div>
                                             </div>
                                             <div class="col-4">
                                                 <div class="p-2 bg-white rounded shadow-xs border border-danger-subtle">
                                                     <h4 class="mb-0 fw-bold text-danger" id="liveCountMissing">0</h4>
-                                                    <span class="text-muted" style="font-size: 0.75rem;">❌ HILANG</span>
+                                                    <span class="text-muted" style="font-size: 0.75rem;">BELUM DITEMUKAN</span>
                                                 </div>
                                             </div>
                                             <div class="col-4">
                                                 <div class="p-2 bg-white rounded shadow-xs">
                                                     <h4 class="mb-0 fw-bold text-secondary" id="liveCountAway">0</h4>
-                                                    <span class="text-muted" style="font-size: 0.75rem;">🏠 PULANG/IZIN</span>
+                                                    <span class="text-muted" style="font-size: 0.75rem;">PULANG/IZIN</span>
                                                 </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <!-- PANEL STOPWATCH -->
-                            <div class="col-md-6 col-lg-4">
-                                <div class="card bg-dark text-white border-0 shadow-sm h-100 rounded-3">
-                                    <div class="card-body p-3 d-flex flex-column justify-content-between">
-                                        <div class="d-flex justify-content-between align-items-center mb-2">
-                                            <span class="small text-uppercase text-secondary fw-bold">⏱️ Durasi Evakuasi</span>
-                                            <span id="evacStatusBadge" class="badge bg-danger">Belum Dimulai</span>
-                                        </div>
-                                        <div class="d-flex align-items-center gap-3">
-                                            <div class="font-monospace fs-2 fw-bold text-warning" id="stopwatchDisplay">00:00:00</div>
-                                            <div class="d-flex flex-column gap-1">
-                                                <button class="btn btn-primary btn-sm px-3" id="btnStartStopwatch">
-                                                    <i class="bi bi-play-fill"></i> Mulai
-                                                </button>
-                                                <button class="btn btn-success btn-sm px-3" id="btnSaveEvacuation" disabled>
-                                                    <i class="bi bi-check-circle-fill"></i> Simpan
-                                                </button>
                                             </div>
                                         </div>
                                     </div>
@@ -385,10 +372,8 @@
                             </div>
                         </div>
 
-                        
-  
-                        <!-- BARIS 2: TABEL ABSENSI CHECKLIST DENGAN PENCARIAN INSTAN -->
-                        <div class="card border shadow-sm rounded-3 mb-4">
+                        <!-- BARIS 2: TABEL ABSENSI CHECKLIST DENGAN FILTER SAMA SEPERTI TAB 1 -->
+                        <div class="card border shadow-sm rounded-3">
                             <div class="card-header bg-white py-3 d-flex flex-wrap justify-content-between align-items-center gap-3">
                                 <div class="d-flex align-items-center gap-2">
                                     <h6 class="mb-0 fw-bold text-dark">
@@ -396,64 +381,37 @@
                                     </h6>
                                     <span class="badge bg-secondary" id="totalEvacTarget">0 Orang On-Site</span>
                                 </div>
-                                <!-- INSTANT SEARCH BAR -->
-                                <div class="input-group input-group-sm" style="max-width: 320px;">
-                                    <span class="input-group-text bg-light border-end-0"><i class="bi bi-search"></i></span>
-                                    <input type="text" id="evacInstantSearch" class="form-control border-start-0" placeholder="Ketik Nama, NRP, atau Dept..." disabled>
-                                </div>
-                                <button class="btn btn-sm btn-outline-danger d-flex align-items-center gap-1 shadow-sm" data-bs-toggle="modal" data-bs-target="#manualEntryModal">
+                                <div class="d-flex flex-wrap align-items-center gap-2">
+                                    <div class="input-group input-group-sm" style="width: 230px;">
+                                        <span class="input-group-text bg-light border-end-0"><i class="bi bi-search"></i></span>
+                                        <input type="text" id="evacInstantSearch" class="form-control border-start-0" placeholder="Cari Nama, NRP, atau Dept...">
+                                    </div>
+                                    <select id="evacCostCenterFilter" class="form-select form-select-sm" style="width: 230px;">
+                                        <option value="">Semua Cost Center</option>
+                                    </select>
+                                    <button class="btn btn-sm btn-outline-danger d-flex align-items-center gap-1 shadow-sm" data-bs-toggle="modal" data-bs-target="#manualEntryModal">
                                         <i class="bi bi-person-plus-fill"></i> + Input Manual
                                     </button>
+                                </div>
                             </div>
                             
-                            <div class="table-responsive" style="max-height: 450px; overflow-y: auto;">
+                            <div class="table-responsive" style="max-height: 550px; overflow-y: auto;">
                                 <table class="table align-middle mb-0">
                                     <thead class="table-light small text-uppercase position-sticky top-0" style="z-index: 10;">
                                         <tr>
                                             <th style="width: 5%;" class="text-center">No</th>
                                             <th style="width: 10%;" class="text-center">Status</th>
                                             <th style="width: 15%;">NRP / ID</th>
-                                            <th style="width: 40%;">Nama Personil</th>
+                                            <th style="width: 38%;">Nama Personil</th>
                                             <th style="width: 20%;">Dept / Cost Center</th>
-                                            <th style="width: 10%;" class="text-center">Opsi</th>
+                                            <th style="width: 12%;" class="text-center">Opsi</th>
                                         </tr>
                                     </thead>
                                     <tbody id="evacChecklistTableBody">
                                         <tr>
                                             <td colspan="6" class="text-center text-muted py-5">
-                                                <i class="bi bi-shield-fill-exclamation fs-1 text-danger d-block mb-3"></i>
-                                                Silakan klik tombol <strong>"Mulai"</strong> di atas untuk mengambil data On-Site terbaru dan memulai pencatatan evakuasi.
+                                                Memuat daftar personil On-Site...
                                             </td>
-                                        </tr>
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-  
-                        <!-- BARIS 3: RIWAYAT / ARSIP SUMMARY KEJADIAN SEBELUMNYA -->
-                        <div class="card border shadow-sm rounded-3">
-                            <div class="card-header bg-white py-3">
-                                <h6 class="mb-0 fw-bold text-dark">
-                                    <i class="bi bi-clock-history me-2 text-primary"></i>Riwayat Simulasi & Evakuasi Terakhir
-                                </h6>
-                            </div>
-                            <div class="table-responsive">
-                                <table class="table table-hover align-middle mb-0 text-center">
-                                    <thead class="table-light small text-uppercase">
-                                        <tr>
-                                            <th style="width: 5%;">No</th>
-                                            <th style="width: 20%;">Tanggal Kejadian</th>
-                                            <th style="width: 15%;">Waktu Tempuh</th>
-                                            <th style="width: 15%;">Total Target</th>
-                                            <th style="width: 15%;" class="text-success">Selamat</th>
-                                            <th style="width: 15%;" class="text-danger">Belum Ditemukan</th>
-                                            <th style="width: 15%;" class="text-secondary">Pulang/Izin</th>
-                                            <th style="width: 15%;">Petugas</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody id="evacHistoryTableBody">
-                                        <tr>
-                                            <td colspan="8" class="text-muted py-3">Tidak ada riwayat evakuasi.</td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -540,10 +498,7 @@
         let currentManifestData = JSON.parse('{{ result.data | tojson | safe }}');
         
         // State Variabel Evakuasi
-        let isEvacRunning = false;
-        let stopwatchTimer = null;
-        let stopwatchSeconds = 0;
-        let evacPersonilList = []; // Menyimpan data personil aktif evakuasi
+        let evacPersonilList = [];
   
         function showNotification(msg) {
             $('#toastMessage').text(msg);
@@ -650,11 +605,15 @@
   
         function populateCostCenterDropdown() {
             const $select = $("#costCenterFilter");
+            const $evacSelect = $("#evacCostCenterFilter");
             const $manualSelect = $("#manualDeptSelect");
+
             const currentSelection = $select.val();
+            const currentEvacSelection = $evacSelect.val();
             const currentManualSelection = $manualSelect.val();
 
             $select.find('option:not(:first)').remove();
+            $evacSelect.find('option:not(:first)').remove();
             $manualSelect.find('option:not(:first)').remove();
 
             currentManifestData.forEach(g => {
@@ -663,15 +622,13 @@
                 if (!safeId) return;
 
                 $select.append($('<option></option>').val(safeId).text(label));
+                $evacSelect.append($('<option></option>').val(safeId).text(label));
                 $manualSelect.append($('<option></option>').val(safeId).text(label));
             });
 
-            if (currentSelection) {
-                $select.val(currentSelection);
-            }
-            if (currentManualSelection) {
-                $manualSelect.val(currentManualSelection);
-            }
+            if (currentSelection) $select.val(currentSelection);
+            if (currentEvacSelection) $evacSelect.val(currentEvacSelection);
+            if (currentManualSelection) $manualSelect.val(currentManualSelection);
         }
   
         function loadArchiveFiles() {
@@ -751,6 +708,7 @@
                         renderTableGroups(currentSearch, currentCC);
                         updateDownloadLink();
                         loadArchiveFiles();
+                        syncEvacSnapshot(true);
   
                         const safeDate = selectedDate ? selectedDate.replace(/-/g, '') : "{{ current_date }}";
                         $("#uiFileName").text(`manifest_karyawan_${safeDate}.txt`);
@@ -810,26 +768,50 @@
         }
 
         // =======================================================================
-        // 🌟 LOGIKA FITUR CEKLIST EVAKUASI (TAB 3) 🌟
+        // LOGIKA FITUR CEKLIST EVAKUASI (TAB 3)
         // =======================================================================
 
-        function formatStopwatch(totalSeconds) {
-            const hrs = String(Math.floor(totalSeconds / 3600)).padStart(2, '0');
-            const mins = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, '0');
-            const secs = String(totalSeconds % 60).padStart(2, '0');
-            return `${hrs}:${mins}:${secs}`;
+        function syncEvacSnapshot(preserveChecked = true) {
+            const existingStatusMap = {};
+            if (preserveChecked) {
+                evacPersonilList.forEach(p => {
+                    existingStatusMap[p.id] = p.status;
+                });
+            }
+
+            const newList = [];
+            currentManifestData.forEach(group => {
+                const ccId = String(group.cost_center_id || group.cost_center_name || "").trim();
+                group.employees.forEach(emp => {
+                    const empId = String(emp.id);
+                    newList.push({
+                        id: empId,
+                        name: emp.name,
+                        department: group.cost_center_name,
+                        cost_center_id: ccId,
+                        status: existingStatusMap[empId] || "HILANG"
+                    });
+                });
+            });
+
+            evacPersonilList = newList;
+            renderEvacChecklist($("#evacInstantSearch").val() || "", $("#evacCostCenterFilter").val() || "");
         }
 
-        function renderEvacChecklist(searchQuery = "") {
+        function renderEvacChecklist(searchQuery = "", selectedCostCenter = "") {
             const $tbody = $("#evacChecklistTableBody");
             $tbody.empty();
 
-            const q = searchQuery.toLowerCase().trim();
+            const q = String(searchQuery || "").toLowerCase().trim();
+            const safeSelectedCC = selectedCostCenter ? String(selectedCostCenter).trim().toUpperCase() : "";
 
-            // 1. Kelompokkan data personil berdasarkan Department/Cost Center
             const groupedEvac = {};
             evacPersonilList.forEach(item => {
-                // Filter pencarian instan (mencakup Nama, NRP, atau Nama Departemen)
+                const itemCC = String(item.cost_center_id || item.department || "").trim().toUpperCase();
+                if (safeSelectedCC !== "" && itemCC !== safeSelectedCC) {
+                    return;
+                }
+
                 const isMatched = item.name.toLowerCase().includes(q) ||
                                   String(item.id).toLowerCase().includes(q) ||
                                   item.department.toLowerCase().includes(q);
@@ -844,13 +826,13 @@
             const departments = Object.keys(groupedEvac).sort();
 
             if (departments.length === 0) {
-                $tbody.html('<tr><td colspan="6" class="text-center text-muted py-5">Tidak ada data personil yang cocok.</td></tr>');
+                $tbody.html('<tr><td colspan="6" class="text-center text-muted py-5">Tidak ada data personil yang cocok dengan kriteria.</td></tr>');
+                updateLiveSummaryCounters();
                 return;
             }
 
             let globalIndex = 1;
 
-            // 2. Loop per Departemen untuk membentuk Header Kelompok dan Baris Anggota
             departments.forEach(deptName => {
                 const members = groupedEvac[deptName];
                 const totalDept = members.length;
@@ -858,7 +840,6 @@
                 const awayDept = members.filter(m => m.status === "PULANG").length;
                 const missingDept = totalDept - safeDept - awayDept;
 
-                // Tentukan warna badge status departemen
                 let deptBadgeClass = "bg-danger";
                 if (missingDept === 0) {
                     deptBadgeClass = "bg-success";
@@ -866,7 +847,6 @@
                     deptBadgeClass = "bg-warning text-dark";
                 }
 
-                // Append BARIS HEADER DEPARTEMEN (Sama seperti gaya Tab 1)
                 $tbody.append(`
                     <tr class="table-light border-bottom-2" style="position: sticky; top: 40px; z-index: 5;">
                         <td colspan="6" class="py-2 px-3 cost-center-header fw-bold">
@@ -885,7 +865,6 @@
                     </tr>
                 `);
 
-                // Append baris Karyawan/Tamu di dalam departemen ini
                 members.forEach(item => {
                     let rowClass = "evac-row-missing";
                     let isChecked = "";
@@ -898,23 +877,23 @@
                     }
 
                     const optButton = item.status === "PULANG"
-                      ? `<button class="btn btn-xs btn-outline-danger py-0 px-2" style="font-size: 10px;" onclick="setEvacPersonilStatus('${item.id}', 'HILANG', this)"><i class="bi bi-arrow-counterclockwise"></i> Reset</button>`
-                      : `<button class="btn btn-xs btn-outline-secondary py-0 px-2" style="font-size: 10px;" onclick="setEvacPersonilStatus('${item.id}', 'PULANG', this)"><i class="bi bi-house-door"></i> Pulang</button>`;
+                      ? `<button type="button" class="btn btn-sm btn-outline-danger px-2 py-1 fw-semibold" onclick="setEvacPersonilStatus('${item.id}', 'HILANG', this)"><i class="bi bi-arrow-counterclockwise me-1"></i>Batal Pulang</button>`
+                      : `<button type="button" class="btn btn-sm btn-outline-secondary px-2 py-1 fw-semibold" onclick="setEvacPersonilStatus('${item.id}', 'PULANG', this)"><i class="bi bi-house-door me-1"></i>Pulang</button>`;
 
-                  $tbody.append(`
-                      <tr class="${rowClass}">
-                          <td class="text-center fw-bold text-muted" style="font-size: 11px;">${globalIndex++}</td>
-                          <td class="text-center">
-                              <input type="checkbox" class="form-check-input evac-checkbox" ${isChecked}
-                                    onchange="toggleEvacPersonilCheck('${item.id}', this.checked, this)"
-                                    ${item.status === "PULANG" ? "disabled" : ""}>
-                          </td>
-                          <td><span class="badge bg-light text-dark font-monospace border">${item.id}</span></td>
-                          <td class="fw-semibold text-uppercase">${item.name}</td>
-                          <td class="small fw-semibold text-secondary">${item.department}</td>
-                          <td class="text-center">${optButton}</td>
-                      </tr>
-                  `);
+                    $tbody.append(`
+                        <tr class="${rowClass}">
+                            <td class="text-center fw-bold text-muted" style="font-size: 11px;">${globalIndex++}</td>
+                            <td class="text-center">
+                                <input type="checkbox" class="form-check-input evac-checkbox" ${isChecked}
+                                      onchange="toggleEvacPersonilCheck('${item.id}', this.checked, this)"
+                                      ${item.status === "PULANG" ? "disabled" : ""}>
+                            </td>
+                            <td><span class="badge bg-light text-dark font-monospace border">${item.id}</span></td>
+                            <td class="fw-semibold text-uppercase">${item.name}</td>
+                            <td class="small fw-semibold text-secondary">${item.department}</td>
+                            <td class="text-center">${optButton}</td>
+                        </tr>
+                    `);
                 });
             });
 
@@ -933,7 +912,7 @@
             $("#liveCountAway").text(away);
         }
 
-                function toggleEvacPersonilCheck(id, isChecked, element) {
+        function toggleEvacPersonilCheck(id, isChecked, element) {
             const person = evacPersonilList.find(i => i.id === id);
             if (person) {
                 person.status = isChecked ? "DIEVAKUASI" : "HILANG";
@@ -962,14 +941,14 @@
                 if (newStatus === "PULANG") {
                     $row.removeClass("evac-row-missing evac-row-safe").addClass("evac-row-away");
                     $checkbox.prop("checked", false).prop("disabled", true);
-                    $(btnElement).html('<i class="bi bi-arrow-counterclockwise"></i> Reset')
+                    $(btnElement).html('<i class="bi bi-arrow-counterclockwise me-1"></i>Batal Pulang')
                                  .removeClass("btn-outline-secondary")
                                  .addClass("btn-outline-danger")
                                  .attr("onclick", `setEvacPersonilStatus('${id}', 'HILANG', this)`);
                 } else {
                     $row.removeClass("evac-row-away evac-row-safe").addClass("evac-row-missing");
                     $checkbox.prop("disabled", false);
-                    $(btnElement).html('<i class="bi bi-house-door"></i> Pulang')
+                    $(btnElement).html('<i class="bi bi-house-door me-1"></i>Pulang')
                                  .removeClass("btn-outline-danger")
                                  .addClass("btn-outline-secondary")
                                  .attr("onclick", `setEvacPersonilStatus('${id}', 'PULANG', this)`);
@@ -982,10 +961,9 @@
 
         function updateDeptHeaderCounters(deptName) {
             const members = evacPersonilList.filter(m => m.department === deptName);
-            const totalDept = members.length;
             const safeDept = members.filter(m => m.status === "DIEVAKUASI").length;
             const awayDept = members.filter(m => m.status === "PULANG").length;
-            const missingDept = totalDept - safeDept - awayDept;
+            const missingDept = members.length - safeDept - awayDept;
 
             const $header = $(`.cost-center-header:contains("${deptName.toUpperCase()}")`);
             if ($header.length) {
@@ -1004,50 +982,21 @@
             }
         }
 
-        // Jalankan & Tarik Log Riwayat Evakuasi
-        function loadEvacHistory() {
-            $.getJSON("/api/evacuation/history")
-                .done(function(res) {
-                    const $tbody = $("#evacHistoryTableBody");
-                    $tbody.empty();
-                    if (!res.history || res.history.length === 0) {
-                        $tbody.html('<tr><td colspan="8" class="text-muted py-3">Belum ada riwayat simulasi/evakuasi.</td></tr>');
-                        return;
-                    }
-                    res.history.forEach((h, idx) => {
-                        $tbody.append(`
-                            <tr>
-                                <td>${idx + 1}</td>
-                                <td class="fw-bold">${h.date}</td>
-                                <td><span class="badge bg-dark text-warning font-monospace">${h.duration}</span></td>
-                                <td class="fw-bold">${h.total_target}</td>
-                                <td class="text-success fw-bold">${h.total_safe}</td>
-                                <td class="text-danger fw-bold">${h.total_missing}</td>
-                                <td class="text-secondary fw-bold">${h.total_away}</td>
-                                <td class="small">${h.officer}</td>
-                            </tr>
-                        `);
-                    });
-                })
-                .fail(function() {
-                    console.error("Gagal memuat riwayat evakuasi.");
-                });
-        }
-
         $(document).ready(function() {
             populateCostCenterDropdown();
             renderTableGroups();
             updateDownloadLink();
             loadArchiveFiles();
+            syncEvacSnapshot(false);
             startAutoRefresh();
-            loadEvacHistory();
   
             // Sinkronisasi tab klik
             $('#manifest-tab').on('shown.bs.tab', function() {
                 loadArchiveFiles();
             });
             $('#evacuation-tab').on('shown.bs.tab', function() {
-                loadEvacHistory();
+                syncEvacSnapshot(true);
+                $("#evacInstantSearch").focus();
             });
   
             $("#searchInput").on("keyup", function() {
@@ -1063,6 +1012,8 @@
             $("#target_date").on("change", function() {
                 $("#searchInput").val("");
                 $("#costCenterFilter").val("");
+                $("#evacInstantSearch").val("");
+                $("#evacCostCenterFilter").val("");
                 fetchApiData();
                 startAutoRefresh();
             });
@@ -1076,94 +1027,39 @@
 
             // --- EVENT HANDLING TAB 3: EVAKUASI ---
             
-            // 1. Tombol Mulai Sesi Evakuasi
-            $("#btnStartStopwatch").on("click", function() {
-                if (!isEvacRunning) {
-                    // Mulai Sesi Baru
-                    isEvacRunning = true;
-                    stopwatchSeconds = 0;
-                    $("#stopwatchDisplay").text("00:00:00");
-                    $("#btnStartStopwatch").html('<i class="bi bi-stop-fill"></i> Batalkan Sesi').removeClass("btn-primary").addClass("btn-outline-danger");
-                    $("#btnSaveEvacuation").prop("disabled", false);
-                    $("#evacInstantSearch").prop("disabled", false).val("").focus();
-                    $("#evacStatusBadge").text("Sesi Sedang Berjalan").removeClass("bg-danger").addClass("bg-warning text-dark");
+            // 1. Kolom Pencarian Instan & Dropdown Cost Center Tab 3
+            $("#evacInstantSearch").on("keyup", function() {
+                renderEvacChecklist($(this).val(), $("#evacCostCenterFilter").val());
+            });
 
-                    // Ambil Snapshot Data On-Site Detik Ini dari currentManifestData
-                    evacPersonilList = [];
-                    currentManifestData.forEach(group => {
-                        group.employees.forEach(emp => {
-                            evacPersonilList.push({
-                                id: String(emp.id),
-                                name: emp.name,
-                                department: group.cost_center_name,
-                                status: "HILANG" // default awal
-                            });
-                        });
-                    });
+            $("#evacCostCenterFilter").on("change", function() {
+                renderEvacChecklist($("#evacInstantSearch").val(), $(this).val());
+            });
 
-                    // Render daftar checklist massal
-                    renderEvacChecklist();
-                    stopAutoRefresh(); // Kunci auto-refresh agar web tidak mereset checklist di tengah kepanikan
-
-                    // Mulai Timer Stopwatch
-                    stopwatchTimer = setInterval(() => {
-                        stopwatchSeconds++;
-                        $("#stopwatchDisplay").text(formatStopwatch(stopwatchSeconds));
-                    }, 1000);
-
-                    showNotification("Sesi evakuasi dimulai! Data snapshot on-site berhasil dikunci.");
-                } else {
-                    // Batalkan Sesi (Reset)
-                    if (confirm("Apakah Anda yakin ingin membatalkan sesi evakuasi aktif ini? Semua data checklist sementara akan hilang.")) {
-                        isEvacRunning = false;
-                        clearInterval(stopwatchTimer);
-                        stopwatchTimer = null;
-                        stopwatchSeconds = 0;
-                        evacPersonilList = [];
-
-                        $("#stopwatchDisplay").text("00:00:00");
-                        $("#btnStartStopwatch").html('<i class="bi bi-play-fill"></i> Mulai').removeClass("btn-outline-danger").addClass("btn-primary");
-                        $("#btnSaveEvacuation").prop("disabled", true);
-                        $("#evacInstantSearch").prop("disabled", true).val("");
-                        $("#evacStatusBadge").text("Sesi Belum Dimulai").removeClass("bg-warning text-dark").addClass("bg-danger");
-
-                        // Kembalikan ke Tampilan Kosong Default
-                        $("#evacChecklistTableBody").html(`
-                            <tr>
-                                <td colspan="6" class="text-center text-muted py-5">
-                                    <i class="bi bi-shield-fill-exclamation fs-1 text-danger d-block mb-3"></i>
-                                    Silakan klik tombol <strong>"Mulai"</strong> di atas untuk mengambil data On-Site terbaru dan memulai pencatatan evakuasi.
-                                </td>
-                            </tr>
-                        `);
-                        
-                        updateLiveSummaryCounters();
-                        startAutoRefresh(); // Aktifkan kembali auto-refresh
-                        showNotification("Sesi evakuasi aktif berhasil dibatalkan.");
-                    }
+            // 2. Tombol Reset Ceklist
+            $("#btnResetEvacuation").on("click", function() {
+                if (confirm("Reset semua status centang kembali menjadi Belum Ditemukan?")) {
+                    $("#evacInstantSearch").val("");
+                    $("#evacCostCenterFilter").val("");
+                    syncEvacSnapshot(false);
+                    showNotification("Status ceklist evakuasi berhasil di-reset.");
                 }
             });
 
-            // 2. Kolom Pencarian Instan
-            $("#evacInstantSearch").on("keyup", function() {
-                renderEvacChecklist($(this).val());
-            });
-
-            // 3. Tombol Selesai & Simpan Hasil ke Database
+            // 3. Tombol Simpan Rekap ke Database (Tanpa durasi stopwatch)
             $("#btnSaveEvacuation").on("click", function() {
                 if (evacPersonilList.length === 0) {
                     showNotification("Tidak ada personil untuk disimpan!");
                     return;
                 }
 
-                if (!confirm("Apakah proses evakuasi telah selesai dan Anda ingin menyimpan rekapitulasi data ini ke database?")) {
+                if (!confirm("Simpan rekapitulasi ceklist evakuasi ini ke database?")) {
                     return;
                 }
 
-                const durationStr = formatStopwatch(stopwatchSeconds);
                 const payload = {
-                    duration: durationStr,
-                    duration_seconds: stopwatchSeconds,
+                    duration: "00:00:00",
+                    duration_seconds: 0,
                     details: evacPersonilList.map(p => [p.id, p.name, p.department, p.status])
                 };
 
@@ -1176,53 +1072,27 @@
                     contentType: "application/json",
                     data: JSON.stringify(payload),
                     success: function(res) {
-                        showNotification("Selesai! Laporan hasil evakuasi berhasil disimpan.");
-
-                        // Reset Sesi Evakuasi di UI
-                        isEvacRunning = false;
-                        clearInterval(stopwatchTimer);
-                        stopwatchTimer = null;
-                        stopwatchSeconds = 0;
-                        evacPersonilList = [];
-
-                        $("#stopwatchDisplay").text("00:00:00");
-                        $("#btnStartStopwatch").html('<i class="bi bi-play-fill"></i> Mulai').removeClass("btn-outline-danger").addClass("btn-primary");
-                        $("#btnSaveEvacuation").prop("disabled", true);
-                        $("#evacInstantSearch").prop("disabled", true).val("");
-                        $("#evacStatusBadge").text("Sesi Selesai").removeClass("bg-warning text-dark").addClass("bg-success text-white");
-
-                        $("#evacChecklistTableBody").html(`
-                            <tr>
-                                <td colspan="6" class="text-center text-muted py-5">
-                                    <i class="bi bi-check-circle-fill fs-1 text-success d-block mb-3"></i>
-                                    Sesi evakuasi sebelumnya berhasil disimpan. Silakan klik tombol <strong>"Mulai"</strong> untuk memulai sesi baru.
-                                </td>
-                            </tr>
-                        `);
-
-                        updateLiveSummaryCounters();
-                        loadEvacHistory();
-                        startAutoRefresh(); // Aktifkan kembali auto-refresh harian
+                        showNotification("Selesai! Rekapitulasi ceklist evakuasi berhasil disimpan.");
                     },
                     error: function(xhr) {
-                        showNotification("Gagal menyimpan data evakuasi ke database: " + xhr.responseText);
+                        showNotification("Gagal menyimpan data evakuasi: " + xhr.responseText);
                     }
                 }).always(function() {
-                    $btn.prop("disabled", false).html('<i class="bi bi-check-circle-fill"></i> Simpan');
+                    $btn.prop("disabled", false).html('<i class="bi bi-check-circle-fill me-1"></i> Simpan Rekap');
                 });
             });
 
             // --- HANDLER SUBMIT INPUT MANUAL ATTENDANCE (8 JAM EXPIRED) ---
-                        // --- HANDLER SUBMIT INPUT MANUAL ATTENDANCE (8 JAM EXPIRED) ---
             $("#formManualEntry").on("submit", function(e) {
                 e.preventDefault();
                 const $btn = $("#btnSubmitManual");
                 $btn.prop("disabled", true).html('<span class="spinner-border spinner-border-sm me-1"></span> Menyimpan...');
 
+                const deptVal = $("#manualDeptSelect").val();
                 const payload = {
                     id: $("#manualEmpId").val().trim(),
                     name: $("#manualEmpName").val().trim(),
-                    department: $("#manualDeptSelect").val(),
+                    department: deptVal,
                     reason: $("#manualReason").val()
                 };
 
@@ -1236,23 +1106,17 @@
                         $("#manualEntryModal").modal("hide");
                         $("#formManualEntry")[0].reset();
                         
-                        // 🌟 SINKRONISASI PINTAR:
-                        // 1. Jika sesi evakuasi (Tab 3) sedang aktif berjalan di layar:
-                        if (isEvacRunning) {
-                            // Cek jika ID belum ada di list evakuasi saat ini
-                            const isExist = evacPersonilList.some(p => p.id === String(payload.id));
-                            if (!isExist) {
-                                evacPersonilList.push({
-                                    id: String(payload.id),
-                                    name: payload.name.toUpperCase(),
-                                    department: payload.department,
-                                    status: "HILANG"
-                                });
-                            }
-                            renderEvacChecklist($("#evacInstantSearch").val());
+                        const isExist = evacPersonilList.some(p => p.id === String(payload.id));
+                        if (!isExist) {
+                            evacPersonilList.push({
+                                id: String(payload.id),
+                                name: payload.name.toUpperCase(),
+                                department: payload.department,
+                                cost_center_id: deptVal,
+                                status: "HILANG"
+                            });
                         }
-                        
-                        // 2. Selalu segarkan data manifest utama di Tab 1 agar tabel langsung terupdate
+                        renderEvacChecklist($("#evacInstantSearch").val(), $("#evacCostCenterFilter").val());
                         fetchApiData();
                     },
                     error: function(xhr) {
